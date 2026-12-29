@@ -1,4 +1,4 @@
-# Helfy Â· bilingual assistant interface
+# Helfy · bilingual assistant interface
 
 [Try the shopping list](https://yelgoo.github.io/Helfy/list.html) · [Einkaufsliste testen](https://yelgoo.github.io/Helfy/de/list.html) · [Browse all examples](https://yelgoo.github.io/Helfy/)
 
@@ -6,7 +6,7 @@ Paste a comma-separated grocery list, add more items and check them off. Duplica
 
 ## Helfy videos
 
-[YouTube · @Helfybot](https://www.youtube.com/@Helfybot) · [Instagram · @gethelfy](https://www.instagram.com/gethelfy/) · [TikTok · @helfybot](https://www.tiktok.com/@helfybot)
+[YouTube · @Helfybot](https://www.youtube.com/@Helfybot) · [Instagram · @gethelfy](https://www.instagram.com/gethelfy/) · [TikTok · @helfybot](https://www.tiktok.com/@helfybot) · [Facebook · Helfy Bot](https://www.facebook.com/profile.php?id=61597122251155)
 
 ## What the demo includes
 
