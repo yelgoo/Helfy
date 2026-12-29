@@ -10,7 +10,9 @@ class Page(HTMLParser):
         self.ids, self.urls = set(), []
 
     def handle_starttag(self, tag, attrs):
-        assert tag not in ("script", "iframe", "form"), tag
+        assert tag not in ("iframe", "form"), tag
+        if tag == "script":
+            assert dict(attrs).get("src") in ("./list.js", "../list.js")
         for key, value in attrs:
             if key == "id":
                 assert value not in self.ids, value
@@ -25,12 +27,12 @@ for path in root.rglob("*.html"):
     parser = Page()
     parser.feed(path.read_text(encoding="utf-8"))
     pages[path] = parser
-assert len(pages) >= 20
+assert len(pages) >= 22
 for path, page in pages.items():
     for url in page.urls:
         u = urlsplit(url)
         assert not u.netloc and not u.scheme, url
-        dest = (root / u.path.lstrip("/")).resolve() if u.path else path
+        dest = (path.parent / u.path).resolve() if u.path else path
         if dest.is_dir():
             dest /= "index.html"
         assert root in dest.parents and dest.is_file(), (path.name, url)

@@ -1,8 +1,18 @@
-# Helfy · bilingual assistant interface
+# Helfy Â· bilingual assistant interface
+
+[Try the shopping list](https://yelgoo.github.io/Helfy/list.html) · [Einkaufsliste testen](https://yelgoo.github.io/Helfy/de/list.html) · [Browse all examples](https://yelgoo.github.io/Helfy/)
+
+Paste a comma-separated grocery list, add more items and check them off. Duplicates are ignored. The list stays in the current page and disappears on reload.
+
+## Helfy videos
+
+[YouTube · @Helfybot](https://www.youtube.com/@Helfybot) · [Instagram · @gethelfy](https://www.instagram.com/gethelfy/) · [TikTok · @helfybot](https://www.tiktok.com/@helfybot)
+
+## What the demo includes
 
 Explore reminders, shared shopping lists and calendar prompts in English and German. Click a suggested message to preview the wording locally. No account, external fonts, tracking scripts or bot connection are required.
 
-This repository contains the standalone front end adapted from the Helfy website. It includes 20 pages and local examples. It does not include the bot backend, calendar integrations, production contact details or deployment configuration. No reminders are scheduled. Product descriptions illustrate the connected service.
+This repository contains the standalone front end adapted from the Helfy website. It includes 22 pages and local examples. It does not include the bot backend, calendar integrations, production contact details or deployment configuration. No reminders are scheduled. Product descriptions illustrate the connected service.
 
 ## Run locally
 

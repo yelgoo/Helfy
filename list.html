@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Shopping list · Helfy</title>
+<link rel="stylesheet" href="./list.css">
+<main>
+<header><a href="./">← Helfy</a><a href="de/list.html">Deutsch</a></header>
+<h1>Shopping list</h1>
+<label for="items">Write items separated by commas or new lines.</label>
+<textarea id="items" rows="3" maxlength="1600" autocomplete="off">Milk, bread, eggs, apples</textarea>
+<button id="add">Add to list</button>
+<button id="reset">Clear all</button>
+<p role="status" id="status"></p><ul id="tasks"></ul>
+<small>Only in this tab. Changing language or reloading clears the list.</small>
+</main><script src="./list.js"></script></html>
