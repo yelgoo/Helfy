@@ -1,0 +1,39 @@
+"""Verify page links, examples and the local-only boundary with Python 3."""
+from pathlib import Path
+from urllib.parse import urlsplit
+from html.parser import HTMLParser
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids, self.urls = set(), []
+
+    def handle_starttag(self, tag, attrs):
+        assert tag not in ("script", "iframe", "form"), tag
+        for key, value in attrs:
+            if key == "id":
+                assert value not in self.ids, value
+                self.ids.add(value)
+            if key in ("src", "href"):
+                self.urls.append(value)
+
+
+root = Path(__file__).parent.resolve()
+pages = {}
+for path in root.rglob("*.html"):
+    parser = Page()
+    parser.feed(path.read_text(encoding="utf-8"))
+    pages[path] = parser
+assert len(pages) >= 20
+for path, page in pages.items():
+    for url in page.urls:
+        u = urlsplit(url)
+        assert not u.netloc and not u.scheme, url
+        dest = (root / u.path.lstrip("/")).resolve() if u.path else path
+        if dest.is_dir():
+            dest /= "index.html"
+        assert root in dest.parents and dest.is_file(), (path.name, url)
+        if u.fragment:
+            assert u.fragment in pages[dest].ids, (path.name, url)
+print(len(pages), "pages checked, all links local and valid")

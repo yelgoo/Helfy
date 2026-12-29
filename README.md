@@ -1,0 +1,23 @@
+# Helfy · bilingual assistant interface
+
+Explore reminders, shared shopping lists and calendar prompts in English and German. Click a suggested message to preview the wording locally. No account, external fonts, tracking scripts or bot connection are required.
+
+This repository contains the standalone front end adapted from the Helfy website. It includes 20 pages and local examples. It does not include the bot backend, calendar integrations, production contact details or deployment configuration. No reminders are scheduled. Product descriptions illustrate the connected service.
+
+## Run locally
+
+From the repository root with Python 3 installed, run
+
+    python -m http.server 8000 --bind 127.0.0.1
+
+Open the root path in your browser on localhost port 8000. Select DE for German. Use the arrow in a preview to return to the page.
+
+## Test and contribute
+
+Run `python test.py` to check navigation, sample targets and local links. For a first contribution, compare a pair of German and English examples. Open an issue describing the page and a clearer fictional prompt, or send a small pull request. Never paste actual chat histories or contact information.
+
+This demo omits live legal and contact pages. Supply your own notices and review all product claims before deploying a connected service.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
