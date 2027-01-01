@@ -29,7 +29,7 @@ function draw(){
   const check=document.createElement('input'), name=document.createElement('span')
   check.type='checkbox'
   check.checked=task.done
-  check.onchange=()=>{save();task.done=check.checked;draw()}
+  check.onchange=()=>{save();task.done=check.checked;updateSummary()}
   const when=task.date?.toLocaleString(document.documentElement.lang,{dateStyle:'medium',timeStyle:task.timed?'short':undefined})
   name.textContent=(when?when+' · ':'')+task.text
   label.append(check,name)
@@ -40,6 +40,9 @@ function draw(){
   li.append(label,remove)
   $('ol').append(li)
  }
+ updateSummary()
+}
+function updateSummary(){
  $('[role=status]').textContent=items.filter(x=>x.done).length+' / '+items.length+tr(' done',' erledigt')
  $('#textExport').disabled=!items.length
  $('#calendar').disabled=!items.some(x=>x.timed&&!x.done)
