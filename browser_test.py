@@ -38,5 +38,14 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
         assert not errors, errors
         print(lang, size, "PASS")
+        p.goto((root/("de" if lang=="de" else "")/"list.html").as_uri())
+        p.fill("#items", "Milk, Bread, milk")
+        p.click("#add")
+        assert p.locator("li").count()==2
+        p.locator("li input").first.check()
+        assert p.inner_text("#status").startswith("1 ")
+        assert p.locator('a[href*="/issues/"]').count()==2
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+        assert not errors, errors
         p.close()
     browser.close()

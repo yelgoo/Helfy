@@ -31,7 +31,8 @@ assert len(pages) >= 22
 for path, page in pages.items():
     for url in page.urls:
         u = urlsplit(url)
-        if url == "https://github.com/yelgoo/Helfy/issues/1" and path.name=="plan.html":
+        allowed = {"list.html": (1, 2), "plan.html": (1, 3)}
+        if url in {f"https://github.com/yelgoo/Helfy/issues/{n}" for n in allowed.get(path.name, ())}:
             continue
         assert not u.netloc and not u.scheme, url
         dest = (path.parent / u.path).resolve() if u.path else path
@@ -40,4 +41,4 @@ for path, page in pages.items():
         assert root in dest.parents and dest.is_file(), (path.name, url)
         if u.fragment:
             assert u.fragment in pages[dest].ids, (path.name, url)
-print(len(pages), "pages checked, all links local and valid")
+print(len(pages), "pages checked, local links and permitted GitHub targets checked")

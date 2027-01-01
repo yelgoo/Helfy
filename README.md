@@ -1,5 +1,7 @@
 # Helfy · bilingual assistant interface
 
+**First contribution** · [Remove one item](https://github.com/yelgoo/Helfy/issues/2) · [Keyboard navigation](https://github.com/yelgoo/Helfy/issues/3) · [Setup & tests](CONTRIBUTING.md) · [Open tasks](https://github.com/yelgoo/Helfy/contribute)
+
 [Try the shopping list](https://yelgoo.github.io/Helfy/list.html) · [Einkaufsliste testen](https://yelgoo.github.io/Helfy/de/list.html) · [Browse all examples](https://yelgoo.github.io/Helfy/)
 
 Paste a comma-separated grocery list, add more items and check them off. Duplicates are ignored. The list stays in the current page and disappears on reload.
