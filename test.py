@@ -12,7 +12,7 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         assert tag not in ("iframe", "form"), tag
         if tag == "script":
-            assert dict(attrs).get("src") in ("./list.js", "../list.js")
+            assert dict(attrs).get("src") in ("./plan.js", "../plan.js", "./list.js", "../list.js")
         for key, value in attrs:
             if key == "id":
                 assert value not in self.ids, value
@@ -31,6 +31,8 @@ assert len(pages) >= 22
 for path, page in pages.items():
     for url in page.urls:
         u = urlsplit(url)
+        if url == "https://github.com/yelgoo/Helfy/issues/1" and path.name=="plan.html":
+            continue
         assert not u.netloc and not u.scheme, url
         dest = (path.parent / u.path).resolve() if u.path else path
         if dest.is_dir():

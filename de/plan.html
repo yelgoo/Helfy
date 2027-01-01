@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Helfy · Tagesplan</title>
+<link rel="stylesheet" href="../plan.css">
+<main>
+<header><a href="./">← Helfy</a><a href="list.html">Einkaufsliste</a><a href="../plan.html">English</a></header>
+<h1>Dein Tagesplan</h1>
+<p>Eine Aufgabe pro Zeile. Beginne mit heute, morgen oder JJJJ-MM-TT und einer Uhrzeit. Ohne Uhrzeit bleibt die Aufgabe auf der Liste.</p>
+<label for="tasks">Deine Notizen</label>
+<textarea id="tasks" rows="4" maxlength="8000" autocomplete="off" placeholder="Morgen 16:00 Paket abholen"></textarea>
+<button id="add">Sortieren</button> <button id="sample">Beispiel testen</button>
+<p role="status"></p><ol></ol>
+<button id="calendar" disabled>Offene Termine exportieren (.ics)</button>
+<button id="undo" disabled>Zurück</button>
+<p>Nur in diesem Tab. Neuladen oder Sprachwechsel leert die Liste. Importiere die Datei in deinen Kalender für 30-Minuten-Termine in Ortszeit. Diese Seite sendet keine Benachrichtigungen.</p>
+<a rel="noreferrer" href="https://github.com/yelgoo/Helfy/issues/1">Öffentliches Feedback auf GitHub · nur erfundene Beispiele</a></main><script src="../plan.js"></script></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Helfy · Day planner</title>
+<link rel="stylesheet" href="./plan.css">
+<main>
+<header><a href="./">← Helfy</a><a href="list.html">Shopping list</a><a href="de/plan.html">Deutsch</a></header>
+<h1>Plan your day</h1>
+<p>One task per line. Start with today, tomorrow or YYYY-MM-DD and a time. Tasks without a time stay on your list.</p>
+<label for="tasks">Your notes</label>
+<textarea id="tasks" rows="4" maxlength="8000" autocomplete="off" placeholder="Tomorrow 16:00 Pick up parcel"></textarea>
+<button id="add">Organize</button> <button id="sample">Try example</button>
+<p role="status"></p><ol></ol>
+<button id="calendar" disabled>Export open appointments (.ics)</button>
+<button id="undo" disabled>Undo</button>
+<p>Local to this tab. Reloading or switching languages clears the list. Import the file into a calendar for 30-minute events in local time. No notifications from this page.</p>
+<a rel="noreferrer" href="https://github.com/yelgoo/Helfy/issues/1">Public feedback on GitHub · fictional examples only</a></main><script src="./plan.js"></script></html>
