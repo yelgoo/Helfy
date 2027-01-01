@@ -41,6 +41,7 @@ function draw(){
   $('ol').append(li)
  }
  $('[role=status]').textContent=items.filter(x=>x.done).length+' / '+items.length+tr(' done',' erledigt')
+ $('#textExport').disabled=!items.length
  $('#calendar').disabled=!items.some(x=>x.timed&&!x.done)
 }
 function add(input){
@@ -61,6 +62,13 @@ function add(input){
 $('#undo').onclick=()=>{items=previous;$('#undo').disabled=true;draw()}
 $('#sample').onclick=()=>add(tr('Tomorrow 18:00 Yoga\nToday 16:00 Pick up parcel\nBuy rice','Morgen 18:00 Yoga\nHeute 16:00 Paket abholen\nReis kaufen'))
 $('#add').onclick=()=>{if(add($('#tasks').value))$('#tasks').value=''}
+$('#textExport').onclick=()=>{
+ const lines=[...document.querySelectorAll('ol li')].map(li=>
+  (li.querySelector('input').checked?'[x] ':'[ ] ')+li.querySelector('span').textContent)
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/plain;charset=utf-8'}))
+ a.download='helfy.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
 function fold(line){
  let out='',length=0
  const encoder=new TextEncoder()

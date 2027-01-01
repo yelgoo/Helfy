@@ -12,7 +12,7 @@ Paste a comma-separated grocery list, add more items and check them off. Duplica
 Choose **Try example**, check off one appointment and export the rest to a calendar file.
 Or enter one task per line, e.g. `Tomorrow 18:00 Yoga`. The planner understands English and German
 date prefixes, ISO dates and 24-hour times. No account or API. Reloading clears all tasks.
-Only open tasks with a time are exported. Review private calendar files before sharing.
+The calendar file includes only open tasks with a time. Use the text export to keep the full list, including completed and untimed tasks. Review private calendar files before sharing.
 [Report a confusing step using fictional examples only](https://github.com/yelgoo/Helfy/issues/1).
 
 ## Helfy videos

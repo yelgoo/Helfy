@@ -33,7 +33,13 @@ with sync_playwright() as pw:
         data=download.value.path().read_bytes()
         assert max(map(len,data.split(b"\r\n")))<=75
         assert data.count(b"BEGIN:VEVENT")==2 and b"Yoga" in data and b"A\\,B\\;" in data
+        with p.expect_download() as file:
+            p.click("#textExport")
+        lines=file.value.path().read_text(encoding="utf-8").splitlines()
+        assert len(lines)==4 and sum(x.startswith("[x]") for x in lines)==1
+        assert any("rice" in x or "Reis" in x for x in lines)
         p.reload()
+        assert p.is_disabled("#textExport")
         assert p.locator("li").count()==0
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
         assert not errors, errors
