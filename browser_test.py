@@ -17,6 +17,18 @@ with sync_playwright() as pw:
         p.click("#sample")
         assert p.locator("li").count()==3
         assert "Yoga" in p.locator("li").nth(1).inner_text()
+        checks = p.locator("li input")
+        checks.first.focus()
+        p.keyboard.press("Tab")
+        p.keyboard.press("Tab")
+        assert checks.nth(1).evaluate("e => e === document.activeElement")
+        for checked in (True, False):
+            p.keyboard.press("Space")
+            assert checks.nth(1).is_checked() == checked
+            assert checks.nth(1).evaluate("e => e === document.activeElement")
+            assert p.locator("[role=status]").inner_text().startswith(f"{int(checked)} / 3")
+        p.keyboard.press("Tab")
+        assert p.locator("li button").nth(1).evaluate("e => e === document.activeElement")
         p.locator("li input").first.check()
         p.locator("li button").first.click()
         assert p.locator("li").count()==2
