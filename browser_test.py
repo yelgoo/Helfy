@@ -3,10 +3,17 @@ from pathlib import Path
 import sys
 from playwright.sync_api import sync_playwright
 
+
+def remove_has_focus(page, lang, item):
+    name = item+" entfernen" if lang=="de" else "Remove "+item
+    button = page.get_by_role("button", name=name, exact=True)
+    return button.evaluate("e => e === document.activeElement")
+
+
 root = Path(__file__).resolve().parent
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=sys.argv[1] if len(sys.argv)>1 else None)
-    for size, lang in [(360, "de"), (1300, "en")]:
+    for size, lang in [(360, "de"), (360, "en"), (1300, "de"), (1300, "en")]:
         p = browser.new_page(viewport={"width": size, "height": 800})
         errors = []
         p.set_default_timeout(3000)
@@ -55,7 +62,6 @@ with sync_playwright() as pw:
         assert p.locator("li").count()==0
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
         assert not errors, errors
-        print(lang, size, "PASS")
         p.goto((root/("de" if lang=="de" else "")/"list.html").as_uri())
         p.fill("#items", "Milk, Bread, milk")
         p.click("#add")
@@ -72,7 +78,37 @@ with sync_playwright() as pw:
         assert p.locator("li input").first.is_checked()
         assert not p.locator("li input").last.is_checked()
         assert p.locator('a[href$="/issues/1"]').count()==1
+        # Removing with the keyboard should leave focus on a useful control.
+        p.reload()
+        p.fill("#items", "Milk, Bread, Rice, milk")
+        p.click("#add")
+        assert p.locator("li").count()==3
+        p.locator("li input").first.check()
+        p.locator("li input").nth(1).focus()
+        p.keyboard.press("Tab")
+        assert remove_has_focus(p, lang, "Bread")
+        p.keyboard.press("Enter")
+        assert p.locator("li").count()==2
+        assert p.locator("li input").first.is_checked()
+        assert not p.locator("li input").last.is_checked()
+        assert p.inner_text("#status").startswith("1 von 2" if lang=="de" else "1 of 2")
+        assert remove_has_focus(p, lang, "Rice")
+
+        p.keyboard.press("Space")
+        assert p.locator("li").count()==1 and p.locator("li input").first.is_checked()
+        assert p.inner_text("#status").startswith("1 von 1" if lang=="de" else "1 of 1")
+        assert remove_has_focus(p, lang, "Milk")
+
+        p.keyboard.press("Enter")
+        assert p.locator("li").count()==0
+        assert p.inner_text("#status").startswith("0 von 0" if lang=="de" else "0 of 0")
+        assert p.locator("#items").evaluate("e => e === document.activeElement")
+        p.fill("#items", "milk, Bread, Rice, Milk")
+        p.click("#add")
+        assert p.locator("li").count()==3
+        assert p.locator("li input:checked").count()==0
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
         assert not errors, errors
+        print(lang, size, "PASS")
         p.close()
     browser.close()

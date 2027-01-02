@@ -26,9 +26,12 @@ byId('add').onclick=()=>{
     }
     li.append(deletee);
     deletee.addEventListener('click',()=>{
+      const neighbor=li.nextElementSibling || li.previousElementSibling;
+      const focusTarget=neighbor?.querySelector('button') || input;
       li.remove();
       seen.delete(key);
       update();
+      focusTarget.focus();
     })
     tasks.append(li);
   }
