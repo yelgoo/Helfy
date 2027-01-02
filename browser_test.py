@@ -62,7 +62,16 @@ with sync_playwright() as pw:
         assert p.locator("li").count()==2
         p.locator("li input").first.check()
         assert p.inner_text("#status").startswith("1 ")
-        assert p.locator('a[href*="/issues/"]').count()==2
+        remove = "Bread entfernen" if lang == "de" else "Remove Bread"
+        p.get_by_role("button", name=remove, exact=True).click()
+        assert p.locator("li").count()==1 and p.locator("li input").is_checked()
+        assert p.inner_text("#status").startswith("1 von 1" if lang=="de" else "1 of 1")
+        p.fill("#items", "Bread, BREAD")
+        p.click("#add")
+        assert p.locator("li").count()==2
+        assert p.locator("li input").first.is_checked()
+        assert not p.locator("li input").last.is_checked()
+        assert p.locator('a[href$="/issues/1"]').count()==1
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
         assert not errors, errors
         p.close()

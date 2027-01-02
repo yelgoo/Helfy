@@ -4,7 +4,7 @@ Use fictional tasks only. Keep both language versions accessible. Do not send li
 
 ## First pull request
 
-[Remove one item](https://github.com/yelgoo/Helfy/issues/2) · [Keyboard navigation](https://github.com/yelgoo/Helfy/issues/3)
+[Try a mobile test](https://github.com/yelgoo/Helfy/issues/1) · [Example contribution](https://github.com/yelgoo/Helfy/pull/5)
 
 1. Check the issue for existing work. Describe a small change in English or German.
 2. Fork the repository, create a branch and reproduce the problem. Open list.html or plan.html directly. The pairs in de/ use the same JavaScript.
