@@ -51,11 +51,15 @@ function add(input){
  try{
   const fresh=input.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(parse)
   if(!fresh.length)throw Error()
-  save()
+  let changed=false
   for(const x of fresh){
-   if(!items.some(y=>y.text===x.text && y.timed===x.timed && +y.date===+x.date))items.push(x)
+   if(!items.some(y=>y.text===x.text && y.timed===x.timed && +y.date===+x.date)){
+    if(!changed){save();changed=true}
+    items.push(x)
+   }
   }
-  draw()
+  if(changed)draw()
+  else updateSummary()
   return true
  }catch{
   $('[role=status]').textContent=tr('Check the date, time and task. Example: Tomorrow 13:15 Lunch','Datum, Uhrzeit und Aufgabe prüfen. Beispiel: Morgen 13:15 Mittagessen')
