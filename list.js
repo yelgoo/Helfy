@@ -15,6 +15,21 @@ byId('add').onclick=()=>{
     check.type='checkbox';
     label.append(check,document.createTextNode(text));
     li.append(label);
+    const deletee = document.createElement('button');
+    deletee.type = 'button';
+    if (de) {
+        deletee.textContent = 'Entfernen';
+        deletee.setAttribute('aria-label', text + ' entfernen');
+    } else {
+        deletee.textContent = 'Remove';
+        deletee.setAttribute('aria-label', 'Remove '  + text);
+    }
+    li.append(deletee);
+    deletee.addEventListener('click',()=>{
+      li.remove();
+      seen.delete(key);
+      update();
+    })
     tasks.append(li);
   }
   input.value='';
