@@ -31,7 +31,7 @@ assert len(pages) >= 22
 for path, page in pages.items():
     for url in page.urls:
         u = urlsplit(url)
-        allowed = {"list.html": (1, 2), "plan.html": (1, 3)}
+        allowed = {"list.html": (1,), "plan.html": (1,)}
         if url in {f"https://github.com/yelgoo/Helfy/issues/{n}" for n in allowed.get(path.name, ())}:
             continue
         assert not u.netloc and not u.scheme, url
