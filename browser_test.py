@@ -16,6 +16,12 @@ with sync_playwright() as pw:
         p.click("#sample")
         p.click("#sample")
         assert p.locator("li").count()==3
+        assert not p.is_disabled("#undo")
+        p.click("#undo")
+        assert p.locator("li").count()==0
+        assert p.is_disabled("#undo")
+        p.click("#sample")
+        assert p.locator("li").count()==3
         assert "Yoga" in p.locator("li").nth(1).inner_text()
         checks = p.locator("li input")
         checks.first.focus()
@@ -37,6 +43,28 @@ with sync_playwright() as pw:
         p.fill("#tasks","2027-02-29 12:00 Bad")
         p.click("#add")
         assert p.input_value("#tasks") and p.locator("li").count()==3
+        p.click("#sample")
+        assert p.locator("li").count()==3
+        assert p.locator("li input").first.is_checked()
+        assert p.locator("[role=status]").inner_text().startswith("1 / 3")
+        assert p.is_disabled("#undo")
+        dup = "Reis kaufen" if lang=="de" else "Buy rice"
+        extra = "Tee kaufen" if lang=="de" else "Buy tea"
+        p.fill("#tasks", f"{dup}\n{extra}\n{extra}")
+        p.click("#add")
+        assert not p.input_value("#tasks") and p.locator("li").count()==4
+        assert p.locator("li input").first.is_checked()
+        assert not p.is_disabled("#undo")
+        p.fill("#tasks", dup)
+        p.click("#add")
+        assert not p.input_value("#tasks") and p.locator("li").count()==4
+        assert p.locator("li input").first.is_checked()
+        assert not p.is_disabled("#undo")
+        p.click("#undo")
+        assert p.locator("li").count()==3
+        assert p.locator("li input").first.is_checked()
+        assert p.locator("[role=status]").inner_text().startswith("1 / 3")
+        assert p.is_disabled("#undo")
         p.fill("#tasks","Morgen 14:50 A,B; <img> "+"ü"*70)
         p.click("#add")
         assert not p.locator("img").count()
