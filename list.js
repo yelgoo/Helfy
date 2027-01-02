@@ -18,7 +18,7 @@ byId('add').onclick=()=>{
     const deletee = document.createElement('button');
     deletee.type = 'button';
     if (de) {
-        deletee.textContent = 'Entfernenq';
+        deletee.textContent = 'Entfernen';
         deletee.setAttribute('aria-label', text + ' entfernen');
     } else {
         deletee.textContent = 'Remove';
